@@ -7,7 +7,7 @@ omarchy plugin add https://github.com/benwillems/omarchy-spacex-sky.git --enable
 ~/.config/omarchy/plugins/bjw.spacex-sky/install.sh
 ```
 
-Click the rocket for the sky board. Tap a city to filter, tap its star
+Click the rocket for the sky board. Click a city to filter, click its star
 for alerts. Cape Canaveral is one star for every Cape pad, and Kennedy is
 one star for LC-39A and LC-39B. Each launch still names its pad. A Florida
 launch that is not already the hero is called out when the filter is All.

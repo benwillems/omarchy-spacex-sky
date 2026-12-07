@@ -313,29 +313,67 @@ Panel {
             nowMs: root.nowMs
           }
 
-          PanelSectionHeader {
-            text: "CITIES"
-            foreground: root.fg
-            fontFamily: Style.font.family
-            visible: root.sites.length > 0
-          }
-
-          Text {
-            width: parent.width
-            visible: root.sites.length > 0
-            text: "Tap a city to see its launches. The star turns on alerts."
-            textFormat: Text.PlainText
-            wrapMode: Text.WordWrap
-            color: root.muted
-            font.family: Style.font.family
-            font.pixelSize: Style.font.caption
-          }
-
           Flow {
-            id: siteFlow
+            id: filterFlow
             width: parent.width
-            spacing: Style.space(8)
-            visible: root.sites.length > 0
+            spacing: Style.space(6)
+            visible: root.sites.length > 0 || root.filterId !== "all"
+
+            Rectangle {
+              id: allChip
+              readonly property bool on: root.filterId === "all"
+              implicitWidth: allLabel.implicitWidth + Style.space(22)
+              implicitHeight: Style.space(30)
+              radius: height / 2
+              color: on ? Qt.rgba(root.accent.r, root.accent.g, root.accent.b, 0.22) : Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.06)
+              border.width: 1
+              border.color: on ? root.accent : Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.16)
+
+              Text {
+                id: allLabel
+                anchors.centerIn: parent
+                text: "All"
+                textFormat: Text.PlainText
+                color: allChip.on ? root.accent : root.fg
+                font.family: Style.font.family
+                font.pixelSize: Style.font.bodySmall
+                font.bold: allChip.on
+              }
+
+              MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.chooseFilter("all")
+              }
+            }
+
+            Rectangle {
+              id: favChip
+              readonly property bool on: root.filterId === "favorites"
+              implicitWidth: favLabel.implicitWidth + Style.space(22)
+              implicitHeight: Style.space(30)
+              radius: height / 2
+              color: on ? Qt.rgba(root.accent.r, root.accent.g, root.accent.b, 0.22) : Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.06)
+              border.width: 1
+              border.color: on ? root.accent : Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.16)
+
+              Text {
+                id: favLabel
+                anchors.centerIn: parent
+                text: "★ Favorites"
+                textFormat: Text.PlainText
+                color: favChip.on ? root.accent : root.fg
+                font.family: Style.font.family
+                font.pixelSize: Style.font.bodySmall
+                font.bold: favChip.on
+              }
+
+              MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.chooseFilter("favorites")
+              }
+            }
 
             Repeater {
               model: root.sites
@@ -344,60 +382,8 @@ Panel {
                 required property var modelData
                 site: modelData
                 selected: modelData.id === root.filterId
-                width: Math.floor((siteFlow.width - siteFlow.spacing * 2) / 3)
                 onFavoriteToggled: function(siteId) { root.toggleFavorite(siteId) }
                 onFilterRequested: function(siteId) { root.chooseCity(siteId) }
-              }
-            }
-          }
-
-          Flickable {
-            id: chipFlick
-            width: parent.width
-            height: chipRow.implicitHeight
-            contentWidth: chipRow.implicitWidth
-            contentHeight: height
-            clip: true
-            flickableDirection: Flickable.HorizontalFlick
-            boundsBehavior: Flickable.StopAtBounds
-            interactive: contentWidth > width
-            visible: root.chips.length > 1 || (root.filterId !== "all" && root.filterId !== "favorites")
-
-            Row {
-              id: chipRow
-              spacing: Style.space(6)
-
-              Repeater {
-                model: root.chips
-
-                delegate: Rectangle {
-                  id: chip
-                  required property var modelData
-                  readonly property bool on: modelData.id === root.filterId
-                  implicitWidth: chipLabel.implicitWidth + Style.space(22)
-                  implicitHeight: Style.space(30)
-                  radius: height / 2
-                  color: on ? Qt.rgba(root.accent.r, root.accent.g, root.accent.b, 0.22) : Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.06)
-                  border.width: 1
-                  border.color: on ? root.accent : Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.16)
-
-                  Text {
-                    id: chipLabel
-                    anchors.centerIn: parent
-                    text: modelData.label
-                    textFormat: Text.PlainText
-                    color: chip.on ? root.accent : root.fg
-                    font.family: Style.font.family
-                    font.pixelSize: Style.font.bodySmall
-                    font.bold: chip.on
-                  }
-
-                  MouseArea {
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: root.chooseFilter(modelData.id)
-                  }
-                }
               }
             }
           }
