@@ -43,7 +43,7 @@ place.
 
 ## Usage
 
-Click the rocket for the sky board. Tap a city to filter, tap its star
+Click the rocket for the sky board. Click a city to filter, click its star
 for alerts. Cape Canaveral is one star for every Cape pad; Kennedy is one
 star for LC-39A and LC-39B. Each launch still names its pad.
 

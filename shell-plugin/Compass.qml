@@ -88,14 +88,16 @@ Item {
       ctx.fillStyle = root.ink
       ctx.lineCap = "round"
       ctx.lineWidth = Math.max(1.5, radius * 0.055)
-      ctx.beginPath()
-      ctx.moveTo(from.x, from.y)
-      ctx.lineTo(to.x, to.y)
-      ctx.stroke()
-      root.head(ctx, from.x, from.y, to.x, to.y, radius * 0.2)
-      ctx.beginPath()
-      ctx.arc(from.x, from.y, Math.max(2.2, radius * 0.075), 0, Math.PI * 2)
-      ctx.fill()
+      if (Math.abs(root.endAz - root.startAz) > 1) {
+        ctx.beginPath()
+        ctx.moveTo(from.x, from.y)
+        ctx.lineTo(to.x, to.y)
+        ctx.stroke()
+        root.head(ctx, from.x, from.y, to.x, to.y, radius * 0.2)
+        ctx.beginPath()
+        ctx.arc(from.x, from.y, Math.max(2.2, radius * 0.075), 0, Math.PI * 2)
+        ctx.fill()
+      }
 
       if (root.big) {
         var aim = root.polar(root.lookAz, radius * 0.9)

@@ -142,7 +142,7 @@ Rectangle {
     }
 
     Text {
-      width: parent.width
+      width: Math.min(implicitWidth, parent.width)
       visible: root.event && root.event.webcast
       text: "Watch the webcast"
       textFormat: Text.PlainText
