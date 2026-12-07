@@ -40,7 +40,7 @@ function lead(epoch, nowMs, timeSet) {
   var text = countdown(epoch, nowMs, timeSet)
   if (!text || text === "passed" || text === "date only") return text
   if (text === "now") return "up now"
-  return "in  " + text
+  return "in " + text
 }
 
 function barWhen(epoch, timeSet, fallback, nowMs) {

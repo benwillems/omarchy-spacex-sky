@@ -176,7 +176,7 @@ Rectangle {
     }
 
     Text {
-      width: parent.width
+      width: Math.min(implicitWidth, parent.width)
       visible: !root.train && root.event && root.event.webcast
       text: "Watch the webcast"
       textFormat: Text.PlainText
@@ -217,7 +217,7 @@ Rectangle {
         if (root.train) return root.event.kid_line || ""
         var bits = []
         if (root.event.rocket) bits.push(root.event.rocket)
-        if (root.event.pad) bits.push(root.event.pad)
+        if (root.event.pad && root.event.pad !== root.event.pad_label) bits.push(root.event.pad)
         if (root.event.status) bits.push(root.event.status)
         if (root.event.probability !== null && root.event.probability !== undefined)
           bits.push("weather " + root.event.probability + "%")

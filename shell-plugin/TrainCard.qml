@@ -84,7 +84,7 @@ Rectangle {
         Text {
           width: parent.width
           text: root.event
-                ? ("Peak " + root.event.peak_fists + " above the horizon (" + root.event.peak_alt + "°)")
+                ? ("Peak " + (root.event.peak_fists === "right on the horizon" ? "on the horizon" : root.event.peak_fists + " above the horizon") + " (" + root.event.peak_alt + "°)")
                 : ""
           textFormat: Text.PlainText
           wrapMode: Text.WordWrap
@@ -107,6 +107,7 @@ Rectangle {
 
     Text {
       width: parent.width
+      visible: text !== ""
       text: root.event ? (root.event.kid_line || "") : ""
       textFormat: Text.PlainText
       wrapMode: Text.WordWrap
@@ -117,6 +118,7 @@ Rectangle {
 
     Text {
       width: parent.width
+      visible: text !== ""
       text: root.event ? (root.event.note || "") : ""
       textFormat: Text.PlainText
       wrapMode: Text.WordWrap

@@ -229,7 +229,7 @@ Panel {
       onMoveRequested: function(dx, dy) {
         if (dy === 0) return
         var maxY = Math.max(0, flick.contentHeight - flick.height)
-        flick.contentY = Math.max(0, Math.min(maxY, flick.contentY + dy * 72))
+        flick.contentY = Math.max(0, Math.min(maxY, flick.contentY + dy * Style.space(72)))
       }
 
       Flickable {
@@ -257,12 +257,14 @@ Panel {
               anchors.right: refreshHit.left
               anchors.rightMargin: Style.space(8)
               anchors.verticalCenter: parent.verticalCenter
-              text: root.ready
-                    ? ("From " + root.placeName + "  ·  times in " + (root.board.tz_label || "ET"))
-                    : (root.loadError !== "" ? root.loadError : "Looking up the sky…")
+              text: root.loadError !== ""
+                    ? root.loadError
+                    : (root.ready
+                       ? ("From " + root.placeName + "  ·  times in " + (root.board.tz_label || "ET"))
+                       : "Looking up the sky…")
               textFormat: Text.PlainText
               elide: Text.ElideRight
-              color: root.loadError !== "" && !root.ready ? Color.urgent : root.muted
+              color: root.loadError !== "" ? Color.urgent : root.muted
               font.family: Style.font.family
               font.pixelSize: Style.font.bodySmall
             }
